@@ -83,7 +83,7 @@ The WhatsApp automation niche is crowded with sticker bots and one-off experimen
 | Setup time | Under 10 minutes (QR scan) | Weeks (verification + approval) | 1-3 days (vendor onboarding) |
 | Custom logic | Full Node.js access, cron hooks, SQLite | Template-based | Limited UI flows |
 | Data ownership | Stay on your VPS / local machine | Meta hosted | Vendor hosted |
-| Deployment targets | Local dev, Docker, Railway, VPS | Meta approved vendors only | Provider only |
+| Deployment targets | Local dev, Docker, Railway, Floo, VPS | Meta approved vendors only | Provider only |
 
 ## Documentation at a glance
 
@@ -138,6 +138,17 @@ npm run dev
 4. Deploy, open the logs tab, and scan the QR rendered there.
 
 Railway auto-builds Node.js apps. Be mindful of idle timeouts on free tiers; persistent production workloads should move to a VPS or container platform.
+
+## Deploy on Floo
+
+[Floo](https://getfloo.com) runs production web apps with managed Postgres, auth, scheduled jobs, storage, secrets, and logs, managed through its MCP server and API. To run this bot there:
+
+1. Connect your agent to the Floo MCP server (`https://api.getfloo.com/mcp`, Streamable HTTP, OAuth or `Authorization: Bearer` with your Floo API key). See the [Floo MCP docs](https://getfloo.com/docs/guides/mcp).
+2. Ask your agent to deploy this repository on Floo with the start command `node src/server.js` (the same command as `npm run dev`).
+3. Set the environment variables from [`.env.example`](./.env.example) as Floo secrets: `OPENAI_API_KEY` (required for AI ordering) and, optionally, `OPENAI_MODEL` (defaults to `gpt-4o-mini`).
+4. Deploy, open the app logs, and scan the QR code rendered there with WhatsApp on your phone.
+
+The bot keeps its WhatsApp auth state under `./tokens/session-name` and its carts in the `botwhatsapp.db` SQLite file, so make sure those paths survive restarts in your deployment; otherwise you will need to re-scan the QR code after each redeploy. Floo offers a 7-day free trial.
 
 ## Configuration & project internals
 
