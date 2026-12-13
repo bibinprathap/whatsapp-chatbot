@@ -186,7 +186,7 @@ Railway auto-builds Node.js apps. Be mindful of idle timeouts on free tiers; per
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
-
+[![Architecture diagram of bibinprathap/whatsapp-chatbot](https://gitdiagram.com/bibinprathap/whatsapp-chatbot/diagram.png)](https://gitdiagram.com/bibinprathap/whatsapp-chatbot?utm_source=readme&utm_medium=picture)
 Default settings:
 
 - Auth tokens live under `./tokens/session-name`. Delete the folder to force a new login.
