@@ -52,6 +52,14 @@ Bot: "🛒 ORDER CONFIRMED VIA AI 🤖
   <em>👆 Click to watch: Customer types "I want 2 milks and an apple" → AI instantly creates the cart!</em>
 </p>
 
+<p align="center">
+  <a href="https://youtube.com/shorts/Rq6Fv2Gn44U">
+    <img src="./whatsapp-ai-sales.png" alt="Watch the WhatsApp AI Sales Agent YouTube Short" width="300"/>
+  </a>
+  <br/>
+  <a href="https://youtube.com/shorts/Rq6Fv2Gn44U">Watch the YouTube Short</a>
+</p>
+
 
 
 ## Why this repository matters
