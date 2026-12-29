@@ -40,8 +40,6 @@ export class NLOrderProcessor {
       return null;
     }
 
-    console.log(`🔍 Attempting NL parsing for: "${message}"`);
-
     try {
       // Call OpenAI to parse the message
       const parsedOrder = await parseNaturalLanguageOrder(message, menu);
@@ -50,8 +48,6 @@ export class NLOrderProcessor {
         console.log('📝 Not detected as an order, passing to stage router');
         return null;
       }
-
-      console.log('✅ Order detected:', JSON.stringify(parsedOrder, null, 2));
 
       // Build the cart from parsed order
       const cart = buildCart(parsedOrder);
@@ -93,8 +89,8 @@ export class NLOrderProcessor {
           response: summary + nextStep,
         };
       }
-    } catch (error) {
-      console.error('NL Processing error:', error);
+    } catch {
+      console.error('Natural language order processing failed.');
       return null; // Fall back to stage router on error
     }
   }

@@ -15,8 +15,8 @@ export function getState(phoneNumber) {
         ...JSON.parse(row.state_data || '{}'),
       };
     }
-  } catch (error) {
-    console.error(`Error getting state for ${phoneNumber}:`, error);
+  } catch {
+    console.error('Error getting user state.');
   }
 
   // Return default state for new users
@@ -47,8 +47,8 @@ export function setState(phoneNumber, state) {
         `INSERT INTO user_state (phone_number, stage, state_data, last_updated_at) VALUES (?, ?, ?, ?)`
       ).run(phoneNumber, stage, JSON.stringify(stateData), now);
     }
-  } catch (error) {
-    console.error(`Error setting state for ${phoneNumber}:`, error);
+  } catch {
+    console.error('Error saving user state.');
   }
 }
 
@@ -60,8 +60,8 @@ export function getUsersByStage(stages) {
     const placeholders = stages.map(() => '?').join(',');
     const query = `SELECT phone_number FROM user_state WHERE stage IN (${placeholders})`;
     return db.prepare(query).all(...stages);
-  } catch (error) {
-    console.error('Error getting users by stage:', error);
+  } catch {
+    console.error('Error getting users by stage.');
     return [];
   }
 }
@@ -78,8 +78,8 @@ export function getAbandonedCarts(stageList, timeThreshold) {
       AND last_updated_at < ?
     `;
     return db.prepare(query).all(...stageList, timeThreshold);
-  } catch (error) {
-    console.error('Error getting abandoned carts:', error);
+  } catch {
+    console.error('Error getting abandoned carts.');
     return [];
   }
 }

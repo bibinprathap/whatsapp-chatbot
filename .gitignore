@@ -1,3 +1,9 @@
 node_modules
 .env
 tokens
+
+# SQLite runtime state and sidecar files
+*.db
+*.db-wal
+*.db-shm
+*.db-journal

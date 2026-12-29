@@ -70,13 +70,13 @@ The WhatsApp automation niche is crowded with sticker bots and one-off experimen
 
 - **LLM-Powered NL-to-Cart**: OpenAI function calling converts natural language to structured orders
 - **Hybrid Architecture**: AI handles complex orders; traditional flows remain for simple navigation
-- **Privacy-First Options**: Swap OpenAI for Ollama (local LLM) with minimal code changes
+- **Menu-only ordering** works without an OpenAI API key.
 - **Zero Menu Friction**: Customers order in their own words, not your menu's structure
 
 ## Feature snapshot
 
 - 🤖 **AI Natural Language Ordering** — Type "2 milks and an apple" → instant cart creation
-- 📱 Multi-device WhatsApp connection via `@whiskeysockets/baileys` (no Chrome dependency)
+- 📱 Multi-device WhatsApp connection via `@whiskeysockets/baileys`, an unofficial WhatsApp integration
 - 💾 Persistent carts, addresses, and timestamps stored with `better-sqlite3`
 - 🔄 Stage router (`src/stages/*.js`) for deterministic menu flows and recovery journeys
 - ⏰ Cron-driven abandoned cart nudges every 10 minutes (`src/cron_jobs.js`)
@@ -90,7 +90,7 @@ The WhatsApp automation niche is crowded with sticker bots and one-off experimen
 | Cost | Free / self-hosted | Per-conversation billing | Subscription or per-seat |
 | Setup time | Under 10 minutes (QR scan) | Weeks (verification + approval) | 1-3 days (vendor onboarding) |
 | Custom logic | Full Node.js access, cron hooks, SQLite | Template-based | Limited UI flows |
-| Data ownership | Stay on your VPS / local machine | Meta hosted | Vendor hosted |
+| Data handling | Local SQLite storage, optional OpenAI processing | Meta hosted | Vendor hosted |
 | Deployment targets | Local dev, Docker, Railway, VPS | Meta approved vendors only | Provider only |
 
 ## Documentation at a glance
@@ -125,8 +125,8 @@ npm run dev
 ```
 
 1. Scan the QR printed in the terminal with WhatsApp on your phone.
-2. Chat from the paired device; the bot replies instantly.
-3. **Try AI ordering**: Send "I want 2 apples and a milk" — watch the magic! 🪄
+2. From another WhatsApp account, send a greeting, then send `1` to see the menu.
+3. If you configured OpenAI, try sending "I want 2 apples and a milk".
 4. `botwhatsapp.db` stores user sessions, carts, and timestamps in the repo root.
 
 ### 🔑 Environment Variables
@@ -136,7 +136,15 @@ npm run dev
 | `OPENAI_API_KEY` | For AI features | - | Your OpenAI API key |
 | `OPENAI_MODEL` | No | `gpt-4o-mini` | Model to use (cost vs quality) |
 
-> **💡 No API key?** The bot works perfectly with traditional menu navigation. AI features gracefully degrade.
+Leave `OPENAI_API_KEY` unset or blank for menu-only ordering. Restart the bot after changing the key. OpenAI is the only built-in provider for natural-language orders.
+
+### Customer data and logs
+
+- SQLite stores WhatsApp identifiers, carts, delivery addresses and timestamps in `botwhatsapp.db`. The bot creates the database on first run. Keep it, its journal and WAL files, backups and the `tokens/` session directory private. Git ignores the runtime files.
+- When OpenAI is enabled, the bot sends the full text of messages that pass its order filter, along with the menu, to OpenAI. These messages may include addresses or other personal details. Menu-only mode makes no OpenAI requests.
+- Application logs include connection status, processing outcomes, recovery counts and generic errors. SQL tracing is disabled. The bot omits message text, parsed orders, addresses, WhatsApp identifiers and raw exceptions from these logs. The terminal displays a pairing QR code during login. Restrict access to terminal output and hosted logs.
+
+Run `npm test` to check menu startup and order processing with synthetic customers, a temporary SQLite database and mocked WhatsApp and OpenAI calls.
 
 ## Deploy to Railway (2-minute cloud demo)
 
@@ -242,7 +250,7 @@ This roadmap turns a functioning bot into a growth engine by aligning docs, depl
 - Demo line: [wa.me/917994671704](http://wa.me/917994671704)
 - YouTube channel: [@bibinprathap8175](https://www.youtube.com/@bibinprathap8175)
 - Creator: [Bibin Prathap](https://linkedin.com/in/bibin-prathap-4a34a489) — reach out for consulting (+971 569245365)
-- Issues: please include logs, stage number, and reproduction steps when opening GitHub issues
+- When opening an issue, include the stage number and reproduction steps. Remove pairing codes, credentials and customer data from any logs or screenshots.
 - Contributions: fork the repo, branch from `master`, run tests locally, and open a PR referencing the context doc you used (e.g., `CODE_EXPLANATION.md`)
 
 ## License

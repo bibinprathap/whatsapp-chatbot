@@ -99,7 +99,7 @@ async function start(client) {
 import Database from 'better-sqlite3';
 
 // Create database file: botwhatsapp.db
-const db = new Database('botwhatsapp.db', { verbose: console.log });
+const db = new Database('botwhatsapp.db');
 
 // WAL = Write-Ahead Logging (better for concurrent access)
 db.pragma('journal_mode = WAL');
@@ -399,7 +399,7 @@ export function startCronJobs(client) {
 
         // Send recovery message
         await client.sendText(cart.phone_number, message);
-        console.log(`✅ Recovery message sent to ${cart.phone_number}`);
+        console.log('✅ Recovery message sent.');
 
         // Move user to stage 99 (ACR response handler)
         state.stage = 99;

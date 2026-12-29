@@ -21,6 +21,7 @@
     "order-management"
   ],
   "scripts": {
+    "test": "node --test",
     "start": "nodemon src/server.js",
     "dev": "node src/server.js"
   },

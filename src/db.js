@@ -1,6 +1,6 @@
 import Database from "better-sqlite3";
 
-const db = new Database("botwhatsapp.db", { verbose: console.log });
+const db = new Database("botwhatsapp.db");
 db.pragma("journal_mode = WAL");
 
 const createTable = `

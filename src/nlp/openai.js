@@ -1,8 +1,6 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+let openai;
 
 /**
  * Extract order intent from natural language using OpenAI function calling
@@ -11,6 +9,8 @@ const openai = new OpenAI({
  * @returns {Promise<object|null>} Parsed order or null if not an order
  */
 export async function parseNaturalLanguageOrder(userMessage, menuItems) {
+  if (!isOpenAIConfigured()) return null;
+
   const menuDescription = Object.entries(menuItems)
     .map(([id, item]) => `ID ${id}: ${item.description} - ${item.price} reais`)
     .join('\n');
@@ -103,6 +103,7 @@ EXAMPLES:
 - "Where is my order?" → not_an_order`;
 
   try {
+    openai ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY.trim() });
     const response = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
       messages: [
@@ -132,8 +133,8 @@ EXAMPLES:
     }
 
     return null;
-  } catch (error) {
-    console.error('OpenAI API error:', error);
+  } catch {
+    console.error('OpenAI order extraction failed. Falling back to the menu.');
     return null;
   }
 }
@@ -142,5 +143,5 @@ EXAMPLES:
  * Check if OpenAI is configured and available
  */
 export function isOpenAIConfigured() {
-  return !!process.env.OPENAI_API_KEY;
+  return Boolean(process.env.OPENAI_API_KEY?.trim());
 }

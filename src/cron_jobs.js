@@ -36,18 +36,18 @@ export function startCronJobs(client) {
             const message = `👋 You left these in your cart: ${items}. Want to complete your order?`;
 
             await client.sendMessage(cart.phone_number, { text: message });
-            console.log(`✅ Recovery message sent to ${cart.phone_number}`);
+            console.log('✅ Recovery message sent.');
 
             // Move user to abandoned cart recovery stage (stage 99)
             state.stage = 99;
             setState(cart.phone_number, state);
           }
-        } catch (error) {
-          console.error(`Error processing abandoned cart for ${cart.phone_number}:`, error);
+        } catch {
+          console.error('Error processing abandoned cart.');
         }
       }
-    } catch (error) {
-      console.error('Error in abandoned cart recovery cron job:', error);
+    } catch {
+      console.error('Error in abandoned cart recovery cron job.');
     }
   });
 

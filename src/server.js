@@ -112,8 +112,8 @@ async function start() {
         if (messageResponse) {
           await client.sendMessage(from, { text: messageResponse });
         }
-      } catch (error) {
-        console.error("Error processing message:", error);
+      } catch {
+        console.error("Error processing message.");
       }
     }
   });
@@ -128,7 +128,7 @@ async function start() {
 
 process.setMaxListeners(15);
 
-start().catch((err) => {
-  console.error("❌ Error starting bot:", err);
+start().catch(() => {
+  console.error("❌ Error starting bot.");
   process.exit(1);
 });
