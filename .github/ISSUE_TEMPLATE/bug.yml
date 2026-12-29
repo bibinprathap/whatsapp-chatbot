@@ -1,0 +1,37 @@
+name: Report a bot problem
+description: Share a reproducible example using sample data
+body:
+  - type: markdown
+    attributes:
+      value: Keep QR codes, keys, phone numbers, addresses, real chats and databases private.
+  - type: input
+    id: environment
+    attributes:
+      label: Node.js version and operating system
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did this happen?
+      options:
+        - Browser demo
+        - Offline demo
+        - WhatsApp menu
+        - Optional AI ordering
+        - Setup or pairing
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps with synthetic data
+      placeholder: "Hi → 1 → 2 → # → 10 Sample Street"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
