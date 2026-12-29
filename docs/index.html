@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp ordering chatbot · Interactive Node.js demo</title>
+<meta name="description" content="Try a sample grocery order in your browser, then run the open-source WhatsApp chatbot with Node.js, Baileys and SQLite. OpenAI is optional.">
+<meta name="theme-color" content="#103e34">
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#103e34" d="M2 15a13 13 0 0 1 13-13h6a13 13 0 0 1 13 13v3a13 13 0 0 1-13 13h-9l-9 4 2-9a13 13 0 0 1-3-8Z"/><path d="M10 14h16l-2 9H12zm4 0 4-6 4 6" stroke="#dcfa87" stroke-width="2" fill="none"/></svg> WhatsApp Chatbot</a>
+  <a class="github" href="https://github.com/bibinprathap/whatsapp-chatbot">☆ Star on GitHub ↗</a>
+</header>
+<main>
+  <section>
+    <div class="kicker">OPEN SOURCE &nbsp; / &nbsp; NODE.JS + SQLITE</div>
+    <h1>From chat<br>to <em>checkout.</em></h1>
+    <p>Turn WhatsApp messages into grocery orders. Start with a numbered menu or connect OpenAI to take orders in plain language.</p>
+    <a class="primary" href="https://github.com/bibinprathap/whatsapp-chatbot#quick-start">Run the bot locally <span>→</span></a>
+    <a class="source" href="https://github.com/bibinprathap/whatsapp-chatbot/tree/master/src">Browse source ↗</a>
+  </section>
+  <article aria-label="Interactive sample order">
+    <div class="top"><span class="avatar">M</span><div><strong>Market Street</strong><small>Grocery shop · Simulation</small></div><button id="reset">↺ Reset</button></div>
+    <div id="thread" role="log" aria-live="polite"></div>
+    <div class="actions"><div id="choices"></div><button id="next"></button></div>
+  </article>
+</main>
+<footer><span>Browser simulation only. No messages, purchases or API calls.</span><span>Built by <a href="https://github.com/bibinprathap">Bibin Prathap</a> · MIT · Unofficial integration</span></footer>
+</body>
+</html>
