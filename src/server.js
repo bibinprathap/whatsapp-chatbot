@@ -102,7 +102,7 @@ async function start() {
         }
 
         // Fall back to traditional stage-based routing
-        const messageResponse = stages[state.stage].stage.exec({
+        const messageResponse = await stages[state.stage].stage.exec({
           from,
           message: text,
           client,

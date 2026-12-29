@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "main": "index.js",
   "license": "MIT",
-  "description": "The First Open-Source AI Sales Agent for WhatsApp. Convert Natural Language to SQLite Orders instantly.",
+  "description": "A Node.js WhatsApp ordering bot with SQLite carts and optional OpenAI order extraction.",
   "keywords": [
     "whatsapp",
     "chatbot",
@@ -21,6 +21,7 @@
     "order-management"
   ],
   "scripts": {
+    "demo": "node scripts/demo.js",
     "test": "node --test",
     "start": "nodemon src/server.js",
     "dev": "node src/server.js"

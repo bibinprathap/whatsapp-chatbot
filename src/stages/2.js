@@ -12,6 +12,7 @@ export const stageTwo = {
 
       return '🔴 Request *CANCELED* successfully.\n\n ```Times Always!```';
     } else if (message === '#') {
+      if (!state.itens.length) return 'Choose an item before checkout.';
       state.stage = 3;
       setState(from, state);
 
@@ -20,7 +21,7 @@ export const stageTwo = {
         '\n-----------------------------------\n*️⃣ - ```CANCEL order```'
       );
     } else {
-      if (!menu[message]) {
+      if (!Object.hasOwn(menu, message)) {
         return `❌ *Invalid code, retype!* \n\n ${order}`;
       }
     }

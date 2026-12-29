@@ -43,11 +43,27 @@ test('server starts without a key and responds to menu navigation', async t => {
   }));
   await import('../src/server.js');
   const receive = await promise;
-  for (const conversation of [message, '1']) {
+  for (const conversation of [message, '1', '#', '2', '1', '#', address, 'Cash']) {
     await receive({ messages: [{ key: { remoteJid: from }, message: { conversation } }] });
   }
   assert.match(replies[0], /MAKE A WISH/);
   assert.match(replies[1], /MENU/);
+  assert.match(replies[2], /Choose an item/);
+  assert.match(replies[6], /Subtotal: R\$ 12.00/);
+  assert.match(replies[7], /How would you like to pay/);
+  assert.match(replies[8], /Payment preference: Cash/);
+});
+
+test('recovery resumes the saved cart and checkout uses individual prices', async () => {
+  const { stages } = await import('../src/stages.js');
+  const { getState, setState } = await import('../src/storage.js');
+  const state = { stage: 99, itens: [{ description: 'Tea', price: 3.25 }] };
+  setState(from, state);
+  stages[99].stage.exec({ from, state, message: 'yes' });
+  assert.equal(getState(from).stage, 2);
+  stages[2].stage.exec({ from, state, message: '1' });
+  const { receipt } = await import('../src/receipt.js');
+  assert.match(receipt(state), /R\$ 9\.25/);
 });
 
 test('blank keys disable extraction and AI results and errors stay private', async t => {

@@ -10,7 +10,7 @@ import {
 
 import { getState, setState } from './storage.js';
 
-export const stages = [
+const menuStages = [
   {
     descricao: 'Welcome',
     stage: initialStage,
@@ -35,11 +35,12 @@ export const stages = [
     descricao: 'Assistent',
     stage: finalStage,
   },
-  {
-    descricao: 'Abandoned Cart Recovery',
-    stage: acrStage,
-  },
 ];
+
+export const stages = {
+  ...menuStages,
+  99: { descricao: 'Abandoned Cart Recovery', stage: acrStage },
+};
 
 export function getState_wrapper({ from }) {
   return getState(from);

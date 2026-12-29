@@ -1,6 +1,6 @@
 export const menu = {
   1: {
-    description: " AL Ain Milk",
+    description: "AL Ain Milk",
     price: 6,
   },
   2: {
