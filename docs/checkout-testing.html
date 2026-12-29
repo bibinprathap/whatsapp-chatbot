@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Testing a WhatsApp checkout without a phone | Node.js and SQLite</title>
+<meta name="description" content="A practical walkthrough of testing a WhatsApp ordering bot offline, including a subtotal bug, async replies and cart recovery.">
+<link rel="stylesheet" href="style.css">
+<style>
+body{max-width:880px}main{display:block;padding:42px 0}p{max-width:none;font-size:18px;line-height:1.72}h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.045em}h2{margin-top:40px;line-height:1.2}main a{text-decoration:underline;text-underline-offset:4px}pre{background:var(--ink);color:var(--lime);padding:24px;border-radius:16px;overflow-x:auto;font-size:15px}code{font-size:.94em}header{gap:18px}
+</style>
+</head>
+<body>
+<header><a href="./" class="brand">← Try the demo</a><a class="github" href="https://github.com/bibinprathap/whatsapp-chatbot">Source on GitHub ↗</a></header>
+<main>
+<div class="kicker">ENGINEERING NOTES &nbsp; / &nbsp; NODE.JS + SQLITE</div>
+<h1>How a R$ 3.25 tea exposed a WhatsApp checkout bug</h1>
+<p>By Bibin Prathap · December 29, 2026</p>
+<p>Every item in my sample grocery shop cost R$ 6. Two apples and a milk came to R$ 18. The checkout looked right, even though it never read the product prices.</p>
+<p>The old calculation multiplied the number of items by six. A better test pairs a R$ 3.25 tea with a R$ 6 milk. The correct subtotal is R$ 9.25. The old code would have charged R$ 12 on the receipt.</p>
+<h2>Run the order without pairing a phone</h2>
+<p>With Git and Node.js 22 or 24 installed, run these commands. Installation needs network access. The demo itself runs locally.</p>
+<pre><code>git clone https://github.com/bibinprathap/whatsapp-chatbot.git
+cd whatsapp-chatbot
+npm ci
+npm run demo
+npm test</code></pre>
+<p>The <a href="https://github.com/bibinprathap/whatsapp-chatbot/blob/master/scripts/demo.js">demo script</a> creates a temporary working directory before it imports the database module. That order matters. The module opens SQLite when it loads. Importing it first could point the test at an existing shop database.</p>
+<p>Each input reloads the saved state, runs the matching handler and prints the reply. The demo checks that the cart reaches the human handoff stage. The separate test suite checks mixed prices.</p>
+<h2>What the second price catches</h2>
+<p>The <a href="https://github.com/bibinprathap/whatsapp-chatbot/blob/master/src/receipt.js">receipt helper</a> now adds the stored line prices in cents. The field name <code>itens</code> matches the existing SQLite state.</p>
+<pre><code>const cents = state.itens.reduce(
+  (sum, item) =&gt; sum + Math.round(item.price * 100),
+  0
+);</code></pre>
+<p>A cart keeps the price stored when the item was added. Try changing a catalog price midway through an order. Should the customer keep the original price, or should the shop ask them to confirm the new one?</p>
+<h2>Two more checks worth keeping</h2>
+<p><strong>Check the next reply.</strong> The address handler sends a summary and then returns a payment prompt asynchronously. The router needs to await the handler before passing that second reply to the messaging client. The test checks both messages in order.</p>
+<p><strong>Resume an abandoned cart.</strong> The reminder job saves stage 99. The original router placed its handler at array index 6. A test now starts with a saved cart at stage 99, resumes shopping and adds milk to the tea already in the cart.</p>
+<p>These tests cover the local ordering logic. WhatsApp delivery still depends on the unofficial Baileys connection. The OpenAI calls in the tests are mocked. The bot records a payment preference and leaves payment collection to a person.</p>
+<p><a href="./">Try the sample cart</a> or <a href="https://github.com/bibinprathap/whatsapp-chatbot/blob/master/CUSTOMIZE.md">change the menu and run your own price test</a>.</p>
+</main>
+<footer>Maintainer article · Written with AI assistance · MIT-licensed example</footer>
+</body>
+</html>

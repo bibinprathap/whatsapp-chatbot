@@ -30,6 +30,8 @@ npm run demo
 
 The demo prints the conversation, checks that checkout finished and removes the temporary database. No account or API key is needed. Run `npm test` for the automated checks.
 
+**Engineering notes** · [How a R$ 3.25 tea exposed a WhatsApp checkout bug](https://bibinprathap.github.io/whatsapp-chatbot/checkout-testing.html)
+
 ## Connect WhatsApp
 
 1. Use a dedicated test account. This bot uses **Baileys**, an unofficial WhatsApp Web integration. Review WhatsApp’s terms before connecting. The server can reply to incoming chats and send reminders.
